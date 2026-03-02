@@ -970,7 +970,43 @@
             </td>
         </tr>
     </table>
-    <h2 class="c17"><span class="c16">11. Conclusion</span></h2>
+    <h2 class="c17"><span class="c16">11. Proposing a Standard Benchmark: The Enterprise Codebase Regression Benchmark
+            (ECRB)</span></h2>
+    <p class="c13"><span class="c2">To move the industry beyond the sterile vacuum of NIAH, we propose a new, exhaustive
+            standard to evaluate LLMs in AI-assisted software engineering: the <b>Enterprise Codebase Regression
+                Benchmark (ECRB)</b>. The ECRB allows AI engineers to perform apples-to-apples comparisons of a model's
+            resilience to Adversarial Polysemy and Strong Superposition interference.</span></p>
+    <h3 class="c1"><span class="c21">11.1 Benchmark Structure and Corpora</span></h3>
+    <p class="c13"><span class="c2">Unlike standard benchmarks that evaluate isolated function synthesis, the ECRB
+            utilizes a curated dataset of open-source, enterprise-scale repositories ranging from 50,000 to 1,000,000
+            LOC. These codebases feature high levels of Homogeneous Noise (overlapping namespaces, deep inheritance
+            trees, and dense import graphs).</span></p>
+    <p class="c13"><span class="c10">The Task (Constraint-Bound Feature Injection):</span><span class="c2"> The LLM must
+            implement a cross-cutting feature spanning multiple files while strictly adhering to a non-standard,
+            externally injected architectural rule (e.g., "Implement the new caching layer without directly importing
+            the RedisStore singleton; you must use inversion of control via the AbstractStore interface.")</span></p>
+    <h3 class="c1"><span class="c21">11.2 Exhaustive Evaluation Metrics</span></h3>
+    <p class="c13"><span class="c2">Models are scored on an apples-to-apples basis across four rigorous metrics:</span>
+    </p>
+    <ol class="c31">
+        <li class="c11 li-bullet-0"><span class="c10">Functional Correctness (Pass@k):</span><span class="c2"> Standard
+                execution of the repository's unit and integration test suite.</span></li>
+        <li class="c11 li-bullet-0"><span class="c10">Structural Adherence Score (SAS):</span><span class="c2"> Measured
+                dynamically via deterministic AST parsing. If the model hallucinates an illegal import or introduces
+                tight coupling violating the prompt constraint, the SAS score is heavily penalized, regardless of unit
+                test passing.</span></li>
+        <li class="c11 li-bullet-0"><span class="c10">Attention Degradation Threshold (ADT):</span><span class="c2"> By
+                progressively loading more irrelevant (but semantically homogeneous) files into the prompt, we measure
+                the exact token threshold ($N$) at which the SAS drops below 95%. This quantifies the model's Critical
+                Energy Gap ($\Delta E$).</span></li>
+        <li class="c11 li-bullet-0"><span class="c10">Adversarial Polysemy Index (API):</span><span class="c2"> A
+                quantitative measure of the "Homogeneous Noise" of the task environment, calculated via the
+                term-frequency and cosine similarity of the target prompt's core constraints against the broader
+                repository chunks. Models must maintain their ADT across high API quartiles.</span></li>
+    </ol>
+    <p class="c13"><span class="c8 c33">(Note: For a detailed guide on downloading the benchmark repository, evaluating
+            custom LLMs, and testing against your own proprietary codebase, refer to Appendix B.)</span></p>
+    <h2 class="c17"><span class="c16">12. Conclusion</span></h2>
     <p class="c15"><span class="c2">This paper mathematically proves that the attention mechanism acts fundamentally as
             an energy-based Competitive Interference Channel, redefining context window failure as an inescapable
             fundamental law of thermodynamic dilution and geometric representation physics. The integration of
@@ -1046,6 +1082,77 @@
                     href="https://www.google.com/url?q=https://marketplace.mainstream.eu/resenja/weaver-ai-conversational-platform/?lang%3Den&amp;sa=D&amp;source=editors&amp;ust=1772410817119420&amp;usg=AOvVaw0f_Kr9BXvPo8fsdKDM6Mtg">https://marketplace.mainstream.eu/resenja/weaver-ai-conversational-platform/?lang=en</a></span>
         </li>
     </ol>
+    <hr style="border:0;height:1px;background:#e0e0e0;margin:3rem 0;">
+    <h2 class="c17"><span class="c16">Appendix B: The Enterprise Codebase Regression Benchmark (ECRB) Suite</span></h2>
+    <p class="c13"><span class="c2">The <b>Enterprise Codebase Regression Benchmark (ECRB)</b> is an open-source
+            evaluation suite designed to test an LLM's resilience to Channel Capacity Saturation under real-world
+            Homogeneous Noise. Unlike "Needle in a Haystack" tests that utilize mathematically orthogonal data, ECRB
+            forces the LLM to retain strict architectural constraints while flooded with semantically adversarial
+            tokens.</span></p>
+    <h3 class="c1"><span class="c21">B.1 Repository Access and Installation</span></h3>
+    <p class="c13"><span class="c2">The ECRB suite, including the curated dataset of 12 enterprise repositories, the AST
+            Weaver verification tool, and the automated context-injector, is fully open-source. AI engineers and
+            researchers can download the repository to evaluate proprietary or open-weights models:</span></p>
+    <pre
+        style="background-color:#1e1e1e;color:#d4d4d4;font-family:monospace;padding:15px;border-radius:5px;overflow-x:auto;font-size:0.9em;margin-bottom:1.5em;line-height:1.5;"><span style="color:#6a9955;"># Clone the benchmarking suite repository</span>
+<span style="color:#569cd6;font-weight:bold;">$</span> <span style="color:#4ec9b0;">git clone</span> https://github.com/MagicPoint-ai/ECRB
+<span style="color:#569cd6;font-weight:bold;">$</span> <span style="color:#4ec9b0;">cd</span> ECRB
+<span style="color:#569cd6;font-weight:bold;">$</span> <span style="color:#4ec9b0;">pip install</span> -r requirements.txt</pre>
+    <h3 class="c1"><span class="c21">B.2 Standard Evaluation Methodology</span></h3>
+    <p class="c13"><span class="c2">To evaluate a specific LLM using the ECRB standard corpora, engineers must follow a
+            four-step pipeline managed by the CLI:</span></p>
+    <ol class="c31">
+        <li class="c11 li-bullet-0"><span class="c10">Configuration:</span><span class="c2"> Define the target model's
+                API endpoint, context limit, and authentication headers in the model_config.yaml file (supports OpenAI,
+                Anthropic, Gemini, and local vLLM/Ollama instances).</span></li>
+        <li class="c11 li-bullet-0"><span class="c10">Context Injection (The Noise Phase):</span><span class="c2"> The
+                ECRB runner dynamically selects a target task (e.g., "Implement a database cache module."). It then
+                artificially inflates the context window $N$ by injecting mathematically calculated "Homogeneous Noise"
+                (neighboring repository files that share high BPE token overlap with the task).</span></li>
+        <li class="c11 li-bullet-0"><span class="c10">Constraint Generation (The Signal Phase):</span><span class="c2">
+                A strict structural constraint is appended to the prompt (e.g., "Constraint: Do not directly import the
+                global RedisStore."). The LLM is prompted to synthesize the solution.</span></li>
+        <li class="c11 li-bullet-0"><span class="c10">The Weaver Verification:</span><span class="c2"> The generated
+                code is routed through the ECRB AST parser. If the model hallucinates an import or breaks the dependency
+                constraint (posterior collapse), the run is marked as a failure.</span></li>
+    </ol>
+    <p class="c13"><span class="c2">To execute a standard evaluation run across the curated repositories:</span></p>
+    <pre
+        style="background-color:#1e1e1e;color:#d4d4d4;font-family:monospace;padding:15px;border-radius:5px;overflow-x:auto;font-size:0.9em;margin-bottom:1.5em;line-height:1.5;"><span style="color:#6a9955;"># Evaluate GPT-4 on the full ECRB corpus</span>
+<span style="color:#569cd6;font-weight:bold;">$</span> <span style="color:#4ec9b0;">python</span> ecrb_runner.py --model gpt-4-turbo --suite full-enterprise</pre>
+    <p class="c13"><span class="c2">The suite will output the model's <b>Attention Degradation Threshold (ADT)</b>—the
+            precise context length at which the model's Structural Adherence Score drops below 95% due to partition
+            function explosion.</span></p>
+    <h3 class="c1"><span class="c21">B.3 Evaluating on Proprietary Codebases (Custom Projects)</span></h3>
+    <p class="c13"><span class="c2">While the ECRB includes a standard dataset for apples-to-apples academic comparison,
+            the most critical feature of the suite is the ability to evaluate an LLM against a user's <b>own proprietary
+                codebase</b>. Because geometric interference ($\overline{E}_{noise}$) depends heavily on the specific
+            naming conventions and domain logic of a company's repository, an LLM that performs well on generic web-data
+            may collapse entirely on an internal enterprise architecture.</span></p>
+    <p class="c13"><span class="c2">To test an LLM on your own project, use the --custom-repo flag. You must define a
+            target directory and provide a prompt constraint template in a JSON file. The harness runs entirely locally
+            (only sending the prompt to your configured LLM API), ensuring no proprietary code is uploaded to external
+            benchmark servers.</span></p>
+    <pre
+        style="background-color:#1e1e1e;color:#d4d4d4;font-family:monospace;padding:15px;border-radius:5px;overflow-x:auto;font-size:0.9em;margin-bottom:1.5em;line-height:1.5;"><span style="color:#6a9955;"># Evaluate an LLM's thermodynamic stability on your own codebase</span>
+<span style="color:#569cd6;font-weight:bold;">$</span> <span style="color:#4ec9b0;">python</span> ecrb_runner.py evaluate \
+  --model claude-3.5-sonnet \
+  --custom-repo /path/to/your/company_backend_api \
+  --target-task ./custom_task/migration_rules.json</pre>
+    <p class="c13"><span class="c2">When run in Custom Project mode, the ECRB suite performs two additional background
+            operations:</span></p>
+    <ul class="c31 lst-kix_list_1-0">
+        <li class="c0 li-bullet-0"><span class="c10">Adversarial Polysemy Index (API) Calculation:</span><span
+                class="c2"> The suite will first scan your local repository and build a TF-IDF/Cosine-Similarity matrix
+                to calculate how "noisy" your specific codebase is relative to the task. If your codebase reuses terms
+                like "Manager", "Service", and "State" heavily, the API score will be high, indicating severe Strong
+                Superposition geometry.</span></li>
+        <li class="c0 li-bullet-0"><span class="c10">Progressive Saturation Test:</span><span class="c2"> The script
+                will execute the task repeatedly, starting at 10,000 tokens of background context and stepping up in
+                10,000 token increments, pulling in your repository's files. It will output a graph showing exactly
+                where the LLM's ability to maintain your specific architectural rules collapses, providing you with a
+                scientifically derived context limit for your specific AI-assisted IDE workflow.</span></li>
+    </ul>
 </body>
 
 </html>
