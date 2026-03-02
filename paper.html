@@ -559,8 +559,9 @@
 <body class="c28 doc-content">
     <h1 class="c1"><span class="c24">The Partition Function Explosion: An Energy-Based Analysis of Attention
             Decay</span></h1>
-    <p class="c13"><span class="c10">Dan Park</span></p>
-    <p class="c13"><span class="c8 c33">MagicPoint.ai</span></p>
+    <p class="c13" style="text-align:center;"><span class="c10">Dan Park</span></p>
+    <p class="c13" style="text-align:center;"><span class="c8 c33">MagicPoint.ai</span></p>
+    <p class="c13" style="text-align:center;"><span class="c2">March 1, 2026</span></p>
     <h2 class="c1"><span class="c16">Abstract</span></h2>
     <p class="c13"><span class="c2">Is a larger context window actually making your AI smarter, or just more prone to
             confabulation? Current industry trends assume that expanding the Context Window (from 4k to 10M tokens)
@@ -822,7 +823,43 @@
             </td>
         </tr>
     </table>
-    <h2 class="c17"><span class="c16">7. An Exhaustive Critique of State-of-the-Art Architectures</span></h2>
+    <h2 class="c17"><span class="c16">7. Proposing a Standard Benchmark: The Enterprise Codebase Regression Benchmark
+            (ECRB)</span></h2>
+    <p class="c13"><span class="c2">To move the industry beyond the sterile vacuum of NIAH, we propose a new, exhaustive
+            standard to evaluate LLMs in AI-assisted software engineering: the <b>Enterprise Codebase Regression
+                Benchmark (ECRB)</b>. The ECRB allows AI engineers to perform apples-to-apples comparisons of a model's
+            resilience to Adversarial Polysemy and Strong Superposition interference.</span></p>
+    <h3 class="c1"><span class="c21">7.1 Benchmark Structure and Corpora</span></h3>
+    <p class="c13"><span class="c2">Unlike standard benchmarks that evaluate isolated function synthesis, the ECRB
+            utilizes a curated dataset of open-source, enterprise-scale repositories ranging from 50,000 to 1,000,000
+            LOC. These codebases feature high levels of Homogeneous Noise (overlapping namespaces, deep inheritance
+            trees, and dense import graphs).</span></p>
+    <p class="c13"><span class="c10">The Task (Constraint-Bound Feature Injection):</span><span class="c2"> The LLM must
+            implement a cross-cutting feature spanning multiple files while strictly adhering to a non-standard,
+            externally injected architectural rule (e.g., "Implement the new caching layer without directly importing
+            the RedisStore singleton; you must use inversion of control via the AbstractStore interface.")</span></p>
+    <h3 class="c1"><span class="c21">7.2 Exhaustive Evaluation Metrics</span></h3>
+    <p class="c13"><span class="c2">Models are scored on an apples-to-apples basis across four rigorous metrics:</span>
+    </p>
+    <ol class="c31">
+        <li class="c11 li-bullet-0"><span class="c10">Functional Correctness (Pass@k):</span><span class="c2"> Standard
+                execution of the repository's unit and integration test suite.</span></li>
+        <li class="c11 li-bullet-0"><span class="c10">Structural Adherence Score (SAS):</span><span class="c2"> Measured
+                dynamically via deterministic AST parsing. If the model hallucinates an illegal import or introduces
+                tight coupling violating the prompt constraint, the SAS score is heavily penalized, regardless of unit
+                test passing.</span></li>
+        <li class="c11 li-bullet-0"><span class="c10">Attention Degradation Threshold (ADT):</span><span class="c2"> By
+                progressively loading more irrelevant (but semantically homogeneous) files into the prompt, we measure
+                the exact token threshold ($N$) at which the SAS drops below 95%. This quantifies the model's Critical
+                Energy Gap ($\Delta E$).</span></li>
+        <li class="c11 li-bullet-0"><span class="c10">Adversarial Polysemy Index (API):</span><span class="c2"> A
+                quantitative measure of the "Homogeneous Noise" of the task environment, calculated via the
+                term-frequency and cosine similarity of the target prompt's core constraints against the broader
+                repository chunks. Models must maintain their ADT across high API quartiles.</span></li>
+    </ol>
+    <p class="c13"><span class="c8 c33">(Note: For a detailed guide on downloading the benchmark repository, evaluating
+            custom LLMs, and testing against your own proprietary codebase, refer to Appendix B.)</span></p>
+    <h2 class="c17"><span class="c16">8. An Exhaustive Critique of State-of-the-Art Architectures</span></h2>
     <p class="c1"><span class="c2">We systematically demonstrate mathematically why current State-Of-The-Art (SOTA)
             approaches fail to resolve the fundamental problem of geometric superposition, proving that optimizing
             computational complexity is orthogonal to solving semantic interference.</span></p>
@@ -849,7 +886,7 @@
                 semantically destructive in rigid domains, irreparably destroying precise structural
                 relationships.</span><span class="c7 c4">1</span></li>
     </ul>
-    <h2 class="c29"><span class="c16">8. The Neuro-Symbolic Resolution: Spatial Constraint Protocol (SCP)</span></h2>
+    <h2 class="c29"><span class="c16">9. The Neuro-Symbolic Resolution: Spatial Constraint Protocol (SCP)</span></h2>
     <p class="c13"><span class="c8">Having proven that existing optimizations cannot natively solve the partition
             function explosion, we introduce a robust neuro-symbolic resolution: the Spatial Constraint Protocol (SCP)
             paired with an external verification engine called The Weaver.</span><span class="c7 c4">1</span></p>
@@ -870,7 +907,7 @@
             binds the orthogonal, noise-free vector directly to a complex concept declared in the prompt.</span><span
             class="c4 c9">1</span><span class="c2">&nbsp;This acts as a mathematically pristine pointer, triggering
             localized attention spikes that bypass the $1/d_k$ interference penalty entirely.</span></p>
-    <h2 class="c1"><span class="c16">9. The Weaver: System 2 Verification and AST Mutual Information</span></h2>
+    <h2 class="c1"><span class="c16">10. The Weaver: System 2 Verification and AST Mutual Information</span></h2>
     <p class="c13"><span class="c8">To ensure mathematical adherence to the prompt, we pair SCP with an external
             &quot;System 2&quot; verification loop known as The Weaver.</span><span class="c4 c9">1</span><span
             class="c8">&nbsp;The autoregressive generation produces a sequence of softmax probability vectors. The
@@ -893,7 +930,7 @@
                 style="width: 620.00px; height: 612.00px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
                 title=""></span></p>
     <p class="c23"><span class="c7 c4"></span></p>
-    <h2 class="c1"><span class="c16">10. Empirical Validation: The Constant-N Ablation Study</span></h2>
+    <h2 class="c1"><span class="c16">11. Empirical Validation: The Constant-N Ablation Study</span></h2>
     <p class="c13"><span class="c8">We detail a rigorous 3-way ablation study conducted on a 50,000 LOC reference
             implementation denoted as Project Chevron.</span><span class="c4 c9">1</span><span class="c8">&nbsp;We
             quantitatively establish the severity of this repository by calculating its Adversarial Polysemy Index
@@ -970,42 +1007,7 @@
             </td>
         </tr>
     </table>
-    <h2 class="c17"><span class="c16">11. Proposing a Standard Benchmark: The Enterprise Codebase Regression Benchmark
-            (ECRB)</span></h2>
-    <p class="c13"><span class="c2">To move the industry beyond the sterile vacuum of NIAH, we propose a new, exhaustive
-            standard to evaluate LLMs in AI-assisted software engineering: the <b>Enterprise Codebase Regression
-                Benchmark (ECRB)</b>. The ECRB allows AI engineers to perform apples-to-apples comparisons of a model's
-            resilience to Adversarial Polysemy and Strong Superposition interference.</span></p>
-    <h3 class="c1"><span class="c21">11.1 Benchmark Structure and Corpora</span></h3>
-    <p class="c13"><span class="c2">Unlike standard benchmarks that evaluate isolated function synthesis, the ECRB
-            utilizes a curated dataset of open-source, enterprise-scale repositories ranging from 50,000 to 1,000,000
-            LOC. These codebases feature high levels of Homogeneous Noise (overlapping namespaces, deep inheritance
-            trees, and dense import graphs).</span></p>
-    <p class="c13"><span class="c10">The Task (Constraint-Bound Feature Injection):</span><span class="c2"> The LLM must
-            implement a cross-cutting feature spanning multiple files while strictly adhering to a non-standard,
-            externally injected architectural rule (e.g., "Implement the new caching layer without directly importing
-            the RedisStore singleton; you must use inversion of control via the AbstractStore interface.")</span></p>
-    <h3 class="c1"><span class="c21">11.2 Exhaustive Evaluation Metrics</span></h3>
-    <p class="c13"><span class="c2">Models are scored on an apples-to-apples basis across four rigorous metrics:</span>
-    </p>
-    <ol class="c31">
-        <li class="c11 li-bullet-0"><span class="c10">Functional Correctness (Pass@k):</span><span class="c2"> Standard
-                execution of the repository's unit and integration test suite.</span></li>
-        <li class="c11 li-bullet-0"><span class="c10">Structural Adherence Score (SAS):</span><span class="c2"> Measured
-                dynamically via deterministic AST parsing. If the model hallucinates an illegal import or introduces
-                tight coupling violating the prompt constraint, the SAS score is heavily penalized, regardless of unit
-                test passing.</span></li>
-        <li class="c11 li-bullet-0"><span class="c10">Attention Degradation Threshold (ADT):</span><span class="c2"> By
-                progressively loading more irrelevant (but semantically homogeneous) files into the prompt, we measure
-                the exact token threshold ($N$) at which the SAS drops below 95%. This quantifies the model's Critical
-                Energy Gap ($\Delta E$).</span></li>
-        <li class="c11 li-bullet-0"><span class="c10">Adversarial Polysemy Index (API):</span><span class="c2"> A
-                quantitative measure of the "Homogeneous Noise" of the task environment, calculated via the
-                term-frequency and cosine similarity of the target prompt's core constraints against the broader
-                repository chunks. Models must maintain their ADT across high API quartiles.</span></li>
-    </ol>
-    <p class="c13"><span class="c8 c33">(Note: For a detailed guide on downloading the benchmark repository, evaluating
-            custom LLMs, and testing against your own proprietary codebase, refer to Appendix B.)</span></p>
+
     <h2 class="c17"><span class="c16">12. Conclusion</span></h2>
     <p class="c15"><span class="c2">This paper mathematically proves that the attention mechanism acts fundamentally as
             an energy-based Competitive Interference Channel, redefining context window failure as an inescapable
@@ -1016,7 +1018,7 @@
             proposed&mdash;utilizing the Spatial Constraint Protocol and The Weaver&mdash;offers a scientifically
             grounded path forward for achieving true, robust autonomous reasoning in complex engineering
             environments.</span></p>
-    <h4 class="c30"><span class="c32 c34">Works cited</span></h4>
+    <h4 class="c30"><span class="c32 c34">Appendix A: References</span></h4>
     <ol class="c31 lst-kix_list_2-0 start" start="1">
         <li class="c11 li-bullet-0"><span class="c4 c32">SCP II - Neuro-Symbolic Resolution (2).pdf</span></li>
         <li class="c11 li-bullet-0"><span class="c4">Augmenting LLMs Lenses - Deep Kondah, accessed March 1, 2026,
