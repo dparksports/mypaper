@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Partition Function Explosion: An Energy-Based Analysis of Attention Decay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #1a202c;
+        }
+
+        .equation-box {
+            overflow-x: auto;
+            padding: 1.25rem 0;
+            margin: 1rem 0;
+            background: #f8fafc;
+            border-radius: 0.5rem;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .figure-box {
+            margin: 2.5rem 0;
+            text-align: center;
+        }
+
+        .figure-box img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin: 0 auto;
+        }
+
+        .figure-caption {
+            font-size: 0.875rem;
+            color: #4a5568;
+            margin-top: 1rem;
+            font-style: italic;
+            max-width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: #111827;
+        }
+
+        .section-number {
+            color: #718096;
+            font-weight: 400;
+            margin-right: 0.5rem;
+        }
+    </style>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                tags: 'ams'
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+
+<body class="bg-slate-50">
+
+    <div class="max-w-4xl mx-auto my-12 px-10 py-16 bg-white shadow-xl rounded-lg border border-gray-100">
+        <!-- Header -->
+        <header class="mb-12 border-b border-gray-200 pb-10 text-center">
+            <h1 class="text-4xl font-extrabold tracking-tight mb-4 leading-tight">
+                The Partition Function Explosion: An Energy-Based Analysis of Attention Decay
+            </h1>
+            <p class="text-2xl font-medium text-gray-500 mb-8 italic">
+                An Analysis of Representation Superposition, Geometric Interference, and Guided Thermodynamic Forcing
+            </p>
+            <div class="space-y-1">
+                <p class="text-xl font-bold">Dan Park</p>
+                <p class="text-blue-600 font-semibold">MagicPoint.ai</p>
+                <p class="text-gray-400">February 2026</p>
+            </div>
+        </header>
+
+        <!-- Abstract -->
+        <section class="mb-12 bg-blue-50 p-8 rounded-xl border-l-4 border-blue-500">
+            <h2 class="text-sm font-bold mb-4 uppercase tracking-widest text-blue-800">Abstract</h2>
+            <div class="text-gray-800 text-lg leading-relaxed space-y-4">
+                <p>
+                    Is a larger context window actually making your AI smarter, or just more prone to confabulation?
+                    This paper challenges the assumption that quantitative capacity expansion equates to qualitative
+                    reasoning, demonstrating mathematically that the Attention Mechanism is an energy-based Competitive
+                    Interference Channel constrained by <strong>Representation Superposition</strong>.
+                </p>
+                <p>
+                    We provide an algebraic proof showing that prompt constraints require attention energy to scale
+                    logarithmically ($\Delta E > \ln N$). When integrated with recent findings on <strong>Strong
+                        Superposition</strong> ($\nu \gg d_{k}$), we show that representation vectors suffer unavoidable
+                    geometric interference ($1/d_{k}$). We resolve this by introducing the <strong>Spatial Constraint
+                        Protocol (SCP)</strong> and <strong>The Weaver</strong>, reducing architectural regression from
+                    14.3% to &lt; 0.1% in enterprise-scale codebases.
+                </p>
+            </div>
+        </section>
+
+        <!-- 1. Introduction -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold mb-4"><span class="section-number">1</span>Introduction: The Lossless
+                Retrieval Fallacy</h2>
+            <p class="mb-4">
+                The trajectory of AI research has been defined by the aggressive expansion of the Context Window ($N$).
+                This relies on the <strong>Lossless Retrieval Fallacy</strong>: the assumption that attention functions
+                as a deterministic RAM look-up table. We argue that "Lost in the Middle" is merely a symptom; the
+                disease is the thermodynamic decay of semantic distinctiveness over long contexts.
+            </p>
+        </section>
+
+        <!-- 2. Framework -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold mb-4"><span class="section-number">2</span>Theoretical Framework: The Physics
+                of Attention Decay</h2>
+            <p class="mb-4">
+                In Softmax Attention, the matrix output relies on a denominator functioning as a <strong>Partition
+                    Function ($Z$)</strong>:
+            </p>
+            <div class="equation-box">
+                $$Attention(Q,K,V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V, \quad Z = \sum_{j=1}^{N}
+                e^{score(q, k_j)}$$
+            </div>
+            <p class="mb-4">
+                The probability $P_{sig}$ of attending to a specific signal token is governed by the Boltzmann
+                distribution:
+            </p>
+            <div class="equation-box">
+                $$P_{sig} = \frac{e^{E_{sig}}}{e^{E_{sig}} + \sum_{j \neq sig}^{N} e^{E_{noise,j}}}$$
+            </div>
+            <p class="mb-4">
+                For successful retrieval ($P_{sig} \approx 1$), we derive the <strong>Critical Energy Gap</strong>:
+            </p>
+            <div class="equation-box">
+                $$\Delta E = E_{sig} - \overline{E}_{noise} > \ln(N)$$
+            </div>
+
+            <div class="figure-box">
+                <img src="image1.png" alt="Thermodynamic Limits Chart"
+                    onerror="this.src='https://placehold.co/800x500/f8fafc/64748b?text=Figure+1:+Thermodynamic+Limits+of+Attention'">
+                <p class="figure-caption">Figure 1: Thermodynamic limits. As N increases, the required energy gap scales
+                    logarithmically. Once this gap exceeds the available energy (capped by geometric noise), the system
+                    enters Posterior Collapse.</p>
+            </div>
+        </section>
+
+        <!-- 3. Posterior Collapse -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold mb-4"><span class="section-number">3</span>Confabulation as Posterior Collapse
+            </h2>
+            <p class="mb-4">
+                When $\Delta E$ collapses below $\ln N$, the model's latent state rolls out of the shallow local
+                constraint and falls into the pre-trained prior. Hallucination is a deterministic thermodynamic
+                relaxation:
+            </p>
+            <div class="equation-box">
+                $$\hat{y} = \arg\max_{y} P(y|x) \rightarrow \arg\max_{y} P(y)$$
+            </div>
+        </section>
+
+        <!-- 4. Superposition -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold mb-4"><span class="section-number">4</span>The Superposition Bottleneck</h2>
+            <p class="mb-4">
+                Modern LLMs represent more features ($\nu$) than dimensions ($d_k$), creating a <strong>Strong
+                    Superposition</strong> regime. Welch's Bound dictates the minimum overlap:
+            </p>
+            <div class="equation-box">
+                $$\max_{i \neq j} |w_i \cdot w_j| \ge \sqrt{\frac{\nu - d_k}{d_k(\nu - 1)}} \approx
+                \sqrt{\frac{1}{d_k}}, \quad \mathbb{E}[(w_i \cdot w_j)^2] \propto \frac{1}{d_k}$$
+            </div>
+        </section>
+
+        <!-- 6. Benchmark Paradox -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold mb-4"><span class="section-number">6</span>The Benchmark Paradox: Adversarial
+                Polysemy</h2>
+            <p class="mb-4">
+                Standard benchmarks (NIAH) succeed because the noise is <strong>Heterogeneous</strong> (orthogonal
+                semantic domains). Real codebases suffer from <strong>Adversarial Polysemy</strong>: Homogeneous noise
+                where distractor files share the same tokens as the target constraint, triggering maximum geometric
+                interference.
+            </p>
+        </section>
+
+        <!-- 8. SCP -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold mb-4"><span class="section-number">8</span>Resolution: Spatial Constraint
+                Protocol (SCP)</h2>
+            <p class="mb-4">
+                SCP escapes Strong Superposition by utilizing mathematically rare symbols (Uiua glyphs). This induces a
+                <strong>Weak Superposition</strong> state where expected overlap is near zero:
+            </p>
+            <div class="equation-box">
+                $$\mathbb{E}[\text{sim}(e_{SCP}, e_{distractor})] \approx 0$$
+            </div>
+            <div class="figure-box">
+                <img src="image3.png" alt="Strong vs Weak Superposition"
+                    onerror="this.src='https://placehold.co/800x400/f8fafc/64748b?text=Figure+2:+Escaping+Geometric+Interference'">
+                <p class="figure-caption">Figure 2: Representation vectors in Strong Superposition (left) suffer dense
+                    overlap. SCP (right) maps symbols to nearly orthogonal coordinates.</p>
+            </div>
+        </section>
+
+        <!-- 9. The Weaver -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold mb-4"><span class="section-number">9</span>The Weaver: Guided Thermodynamic
+                Forcing</h2>
+            <p class="mb-4">
+                The Weaver extracts the AST and calculates <strong>Mutual Information (MI)</strong> between modules:
+            </p>
+            <div class="equation-box">
+                $$W(G) = \sum_{(i,j) \notin E} MI_{AST}(m_i, m_j)$$
+            </div>
+            <p class="mb-4">
+                If $W(G) > 0$, the engine pinpoints the violation and injects a negative energy penalty into the prompt,
+                forcefully reshaping the attention matrix for the resample.
+            </p>
+        </section>
+
+        <!-- 10. Empirical Validation -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold mb-4"><span class="section-number">10</span>Empirical Validation: Ablation
+                Study</h2>
+            <div class="figure-box">
+                <img src="image2.png" alt="Ablation Results"
+                    onerror="this.src='https://placehold.co/800x450/f8fafc/64748b?text=Figure+3:+Ablation+Study+Results'">
+                <p class="figure-caption">Figure 3: Impact of Orthogonality vs. Compression. Raw history leads to 14.3%
+                    regression. Orthogonal SCP glyphs reduce this to <0.1%.< /p>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="min-w-full border-collapse border border-gray-200">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="border p-3 text-left">Condition</th>
+                            <th class="border p-3 text-left">Length (N)</th>
+                            <th class="border p-3 text-left">Token Format</th>
+                            <th class="border p-3 text-left">Regression Rate</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="border p-3 font-semibold">A (Baseline)</td>
+                            <td class="border p-3">128,000</td>
+                            <td class="border p-3">Raw English History</td>
+                            <td class="border p-3">14.3%</td>
+                        </tr>
+                        <tr>
+                            <td class="border p-3 font-semibold">B (English Compression)</td>
+                            <td class="border p-3">8,400</td>
+                            <td class="border p-3">Concise English Rules</td>
+                            <td class="border p-3">9.8%</td>
+                        </tr>
+                        <tr class="bg-blue-50 font-bold">
+                            <td class="border p-3">C (SCP Orthogonal)</td>
+                            <td class="border p-3">1,200</td>
+                            <td class="border p-3">Orthogonal Glyphs</td>
+                            <td class="border p-3">
+                                < 0.1%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 11. Conclusion -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold mb-4"><span class="section-number">11</span>Conclusion</h2>
+            <p>
+                The pursuit of the "Billion Token" window is a thermodynamic impossibility in continuous latent spaces.
+                True reasoning in enterprise software engineering requires <strong>Vertical Neuro-Symbolic
+                    Integration</strong>: pairing the generative power of Transformers with the discrete rigor of
+                orthogonal embedding geometry and algorithmic search.
+            </p>
+        </section>
+
+        <!-- Appendix A -->
+        <section class="mb-12 pt-12 border-t border-gray-200">
+            <h2 class="text-xl font-bold mb-6 text-gray-500 uppercase tracking-widest">Appendix A: Mathematical
+                Framework Summary</h2>
+            <div class="space-y-6">
+                <div>
+                    <h4 class="font-bold mb-2">A.1 Attention Thermodynamics</h4>
+                    <div class="equation-box">
+                        $$P_{sig} = \frac{e^{E_{sig}}}{Z}, \quad \Delta E > \ln N$$
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-2">A.2 Geometric Bounds</h4>
+                    <div class="equation-box">
+                        $$\text{Expected Overlap} \propto \frac{1}{d_k}$$
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Appendix B -->
+        <section class="mb-12">
+            <h2 class="text-xl font-bold mb-6 text-gray-500 uppercase tracking-widest">Appendix B: ECRB Suite</h2>
+            <p class="mb-4 text-sm text-gray-600">
+                The <strong>Enterprise Codebase Regression Benchmark (ECRB)</strong> is an open-source evaluation suite
+                designed to test LLM resilience to Channel Capacity Saturation.
+            </p>
+            <pre class="bg-gray-900 text-gray-100 p-4 rounded-lg font-mono text-xs overflow-x-auto">
+# Evaluate GPT-4 on ECRB corpus
+$ git clone https://github.com/MagicPoint-ai/ECRB
+$ python ecrb_runner.py --model gpt-4-turbo --custom-repo ./my_codebase
+        </pre>
+        </section>
+
+        <!-- References -->
+        <footer class="text-xs text-gray-400 mt-16 leading-relaxed">
+            <p class="font-bold text-gray-600 mb-2">References:</p>
+            <p>[1] Beltagy, I., et al. (2020). Longformer. [2] Gu, A., & Dao, T. (2023). Mamba. [3] Liu, N. F., et al.
+                (2023). Lost in the Middle. [4] Liu, Y., et al. (2025). Superposition Yields Robust Neural Scaling. [5]
+                Welch, L. (2003). Lower bounds on cross correlation.</p>
+        </footer>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Partition Function Explosion: An Energy-Based Analysis of Attention Decay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: #1e293b;
+            background-color: #f8fafc;
+        }
+
+        .paper-container {
+            max-width: 56rem;
+            margin: 3rem auto;
+            padding: 4rem;
+            background: white;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            border-radius: 0.75rem;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: #0f172a;
+            tracking: tight;
+        }
+
+        .equation-block {
+            overflow-x: auto;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            background-color: #f1f5f9;
+            border-radius: 0.5rem;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .figure-container {
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .figure-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin: 0 auto;
+            border: 1px solid #f1f5f9;
+        }
+
+        .caption {
+            font-size: 0.875rem;
+            color: #64748b;
+            margin-top: 1rem;
+            font-style: italic;
+            max-width: 36rem;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.4;
+        }
+
+        .section-num {
+            color: #94a3b8;
+            font-weight: 400;
+            margin-right: 0.75rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 1.25rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-size: 0.875rem;
+        }
+
+        .abstract-box {
+            background-color: #f0f9ff;
+            border-left: 4px solid #0ea5e9;
+            padding: 2rem;
+            margin: 2.5rem 0;
+            border-radius: 0 0.5rem 0.5rem 0;
+        }
+
+        .table-style {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-size: 0.95rem;
+        }
+
+        .table-style th {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .table-style td {
+            border: 1px solid #e2e8f0;
+            padding: 1rem;
+        }
+    </style>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                tags: 'ams'
+            },
+            options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+
+<body>
+
+    <div class="paper-container">
+        <!-- Header -->
+        <header class="text-center mb-16 border-b border-slate-100 pb-12">
+            <h1 class="text-4xl font-extrabold mb-4 leading-tight">
+                The Partition Function Explosion: An Energy-Based Analysis of Attention Decay
+            </h1>
+            <p class="text-2xl text-slate-500 font-medium italic mb-8">
+                An Analysis of Representation Superposition, Geometric Interference, and Guided Thermodynamic Forcing
+            </p>
+            <div class="text-lg">
+                <p class="font-bold text-slate-900">Dan Park</p>
+                <p class="text-sky-600 font-semibold">MagicPoint.ai</p>
+                <p class="text-slate-400">February 2026</p>
+            </div>
+        </header>
+
+        <!-- Abstract -->
+        <section class="abstract-box">
+            <h2 class="text-xs font-bold uppercase tracking-widest text-sky-800 mb-4">Abstract</h2>
+            <div class="text-slate-700 text-lg leading-relaxed space-y-4">
+                <p>
+                    Is a larger context window actually making your AI smarter, or just more prone to confabulation?
+                    Current industry trends assume that expanding the Context Window allows LLMs to reason over massive
+                    codebases. This paper challenges that assumption, demonstrating mathematically that the Attention
+                    Mechanism is an energy-based Competitive Interference Channel constrained by the rigid geometric
+                    limits of Representation Superposition.
+                </p>
+                <p>
+                    As context scales, the system undergoes Channel Capacity Saturation. We provide a formal algebraic
+                    proof demonstrating that for a specific prompt constraint to survive, its attention energy must
+                    scale logarithmically with context size ($\Delta E > \ln N$). Integrating recent findings by Liu et
+                    al. (2025) which establish that modern LLMs operate inherently in a Strong Superposition regime
+                    ($\nu \gg d_k$), we demonstrate that representation vectors are subject to an unavoidable baseline
+                    of geometric interference scaling inversely with model dimension ($1/d_k$). We resolve the
+                    algorithmic limit by introducing the Spatial Constraint Protocol (SCP) paired with The Weaver,
+                    demonstrating a reduction in architectural regression from 14.3% to &lt; 0.1%.
+                </p>
+            </div>
+        </section>
+
+        <!-- 1. Introduction -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold mb-6"><span class="section-num">1</span>Introduction: The Lossless Retrieval
+                Fallacy</h2>
+            <p class="mb-4">
+                The trajectory of artificial intelligence research (2023-2026) has been defined by the aggressive
+                expansion of the Context Window ($N$). From 4,096 tokens to 10 million, the industry operates under the
+                "Billion Token Fallacy"—that quantitative capacity expansion equates to qualitative reasoning
+                capability. This relies on the Lossless Retrieval Fallacy: the assumption that the attention mechanism
+                functions as a deterministic RAM look-up table.
+            </p>
+            <p class="mb-4">
+                Models lose data in the middle precisely because those tokens lack the positional encoding advantages
+                (primacy and recency biases) found at sequence boundaries. Lacking this artificial mathematical boost to
+                their energy, their retrieval relies entirely on their semantic distinctiveness.
+            </p>
+        </section>
+
+        <!-- 2. Framework -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold mb-6"><span class="section-num">2</span>Theoretical Framework: The Physics of
+                Attention Decay</h2>
+            <p class="mb-6">
+                To understand why "more context" leads to confabulation, we must transition from physical metaphors to
+                direct algebraic limits and geometric representation theory.
+            </p>
+
+            <h3 class="text-xl font-bold mb-4">2.1 Formal Proof of the Critical Energy Gap ($\Delta E$)</h3>
+            <p class="mb-4">In a standard Softmax Attention mechanism, the matrix output is computed as:</p>
+            <div class="equation-block">
+                $$Attention(Q,K,V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V \tag{1}$$
+            </div>
+            <p class="mb-4">Where the denominator acts as the Partition Function ($Z$):</p>
+            <div class="equation-block">
+                $$Z = \sum_{j=1}^{N} e^{score(q, k_j)} \tag{2}$$
+            </div>
+            <p class="mb-4">The probability $P_{sig}$ of attending to a specific "signal" token over $N-1$ distractors
+                is:</p>
+            <div class="equation-block">
+                $$P_{sig} = \frac{e^{E_{sig}}}{e^{E_{sig}} + \sum_{j \neq sig}^{N} e^{E_{noise,j}}} \tag{3}$$
+            </div>
+            <p class="mb-4">This reveals the necessary condition for survival, the Critical Energy Gap:</p>
+            <div class="equation-block">
+                $$\Delta E = E_{sig} - \overline{E}_{noise} > \ln(N) \tag{6}$$
+            </div>
+
+            <div class="figure-container">
+                <img src="image1.png" alt="Thermodynamic Limits of Attention"
+                    onerror="this.src='https://placehold.co/800x450/f1f5f9/475569?text=Figure+1:+Thermodynamic+Limits+of+Attention'">
+                <p class="caption">Figure 1: As context size increases, the required signal energy ($\ln N$) eventually
+                    exceeds the available energy gap, leading to Posterior Collapse.</p>
+            </div>
+        </section>
+
+        <!-- 4. Superposition -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold mb-6"><span class="section-num">4</span>The Superposition Bottleneck:
+                Geometric Interference</h2>
+            <p class="mb-4">
+                Modern LLMs represent vastly more features ($\nu$) than their model dimension ($d_k$), creating a Strong
+                Superposition regime. Liu et al. (2025) prove that minimum maximum-overlap is constrained by Welch's
+                bound:
+            </p>
+            <div class="equation-block">
+                $$\max_{i \neq j} |w_i \cdot w_j| \ge \sqrt{\frac{\nu - d_k}{d_k(\nu - 1)}} \approx \sqrt{\frac{1}{d_k}}
+                \tag{7}$$
+            </div>
+            <p class="mb-4">The expected squared overlap dictates the absolute noise floor $\overline{E}_{noise}$:</p>
+            <div class="equation-block">
+                $$\mathbb{E}[(w_i \cdot w_j)^2] \propto \frac{1}{d_k} \tag{8}$$
+            </div>
+        </section>
+
+        <!-- 6. SCP -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold mb-6"><span class="section-num">6</span>Resolution: Spatial Constraint
+                Protocol (SCP)</h2>
+            <p class="mb-6">
+                SCP escapes the Strong Superposition trap by utilizing mathematically rare, orthogonal symbols (Uiua
+                glyphs). This artificially induces low-entropy, zero-interference retrieval by mapping constraints to
+                isolated, sparse, ETF-like coordinates.
+            </p>
+            <div class="figure-container">
+                <img src="image3.png" alt="Escaping Geometric Interference"
+                    onerror="this.src='https://placehold.co/800x400/f1f5f9/475569?text=Figure+2:+Strong+vs.+Weak+Superposition'">
+                <p class="caption">Figure 2: Standard English tokens suffer from Adversarial Polysemy (left). SCP maps
+                    rules to orthogonal coordinates in Weak Superposition (right).</p>
+            </div>
+            <div class="equation-block">
+                $$\mathbb{E}[\text{sim}(e_{SCP}, e_{distractor})] \approx 0 \tag{10}$$
+            </div>
+        </section>
+
+        <!-- 8. Results -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold mb-6"><span class="section-num">8</span>Empirical Validation: The Constant-N
+                Ablation Study</h2>
+            <div class="figure-container">
+                <img src="image2.png" alt="Ablation Results"
+                    onerror="this.src='https://placehold.co/800x400/f1f5f9/475569?text=Figure+3:+Ablation+Study+Results'">
+                <p class="caption">Figure 3: Comparison of architectural regression rates. Orthogonality, rather than
+                    simple compression, is the primary driver of adherence.</p>
+            </div>
+            <table class="table-style">
+                <thead>
+                    <tr>
+                        <th>Condition</th>
+                        <th>Prompt Length (N)</th>
+                        <th>Token Format</th>
+                        <th>Regression Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>A (Baseline)</td>
+                        <td>128,000</td>
+                        <td>Raw English History</td>
+                        <td>14.3%</td>
+                    </tr>
+                    <tr>
+                        <td>B (English Compression)</td>
+                        <td>8,400</td>
+                        <td>Concise English Rules</td>
+                        <td>9.8%</td>
+                    </tr>
+                    <tr class="bg-blue-50 font-bold">
+                        <td>C (SCP Orthogonal)</td>
+                        <td>1,200</td>
+                        <td>Orthogonal Glyphs (SCP)</td>
+                        <td>
+                            < 0.1%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Appendix B (FULL VERSION) -->
+        <section class="mb-12 border-t border-slate-200 pt-12">
+            <h2 class="text-xl font-bold mb-8 text-slate-400 uppercase tracking-widest italic">Appendix B: The
+                Enterprise Codebase Regression Benchmark (ECRB) Suite</h2>
+            <p class="mb-6">
+                The ECRB is an open-source evaluation suite designed to test LLM resilience to Channel Capacity
+                Saturation under real-world Homogeneous Noise. Unlike NIAH tests, ECRB forces retention of strict
+                constraints while flooded with adversarial tokens.
+            </p>
+
+            <h3 class="text-lg font-bold mb-4">B.1 Repository Access and Installation</h3>
+            <p class="mb-4 text-slate-600">AI engineers can download the repository to evaluate proprietary or
+                open-weights models locally:</p>
+            <pre><code># Clone the benchmarking suite repository 
+$ git clone https://github.com/MagicPoint-ai/ECRB 
+$ cd ECRB 
+$ pip install -r requirements.txt</code></pre>
+
+            <h3 class="text-lg font-bold mt-8 mb-4">B.2 Standard Evaluation Methodology</h3>
+            <p class="mb-4 text-slate-600">Engineers follow a four-step pipeline managed by the CLI:</p>
+            <ol class="list-decimal list-inside space-y-3 mb-6 text-slate-700">
+                <li><strong>Configuration:</strong> Define API endpoints and context limits in
+                    <code>model_config.yaml</code>.</li>
+                <li><strong>Context Injection:</strong> The runner inflates $N$ by injecting "Homogeneous Noise" (files
+                    sharing high BPE overlap with the task).</li>
+                <li><strong>Constraint Generation:</strong> A strict architectural constraint is appended to the prompt.
+                </li>
+                <li><strong>The Weaver Verification:</strong> Generated code is routed through an AST parser to detect
+                    posterior collapse violations.</li>
+            </ol>
+            <pre><code># Run full evaluation 
+$ python ecrb_runner.py --model gpt-4-turbo --suite full-enterprise</code></pre>
+
+            <h3 class="text-lg font-bold mt-8 mb-4">B.3 Evaluating on Proprietary Codebases</h3>
+            <p class="mb-4">Use the <code>--custom-repo</code> flag to test stability on your own repository. The suite
+                performs two background operations:</p>
+            <ul class="list-disc list-inside space-y-2 mb-6 text-slate-700">
+                <li><strong>API Calculation:</strong> Builds a TF-IDF matrix to measure how "noisy" your specific
+                    codebase is.</li>
+                <li><strong>Progressive Saturation Test:</strong> Steps up context in 10k increments to graph exactly
+                    where the LLM's adherence collapses.</li>
+            </ul>
+            <pre><code># Custom repository evaluation 
+$ python ecrb_runner.py evaluate \
+  --model claude-3.5-sonnet \
+  --custom-repo /path/to/my_api \
+  --target-task ./task.json</code></pre>
+        </section>
+
+        <!-- References -->
+        <footer class="mt-16 pt-8 border-t border-slate-100 text-xs text-slate-400 space-y-2">
+            <p class="font-bold text-slate-500 mb-2">References</p>
+            <p>[1] Beltagy, I., et al. (2020). Longformer. [2] Gu, A., & Dao, T. (2023). Mamba. [3] Liu, N. F., et al.
+                (2023). Lost in the Middle. [4] Liu, Y., et al. (2025). Superposition Yields Robust Neural Scaling. MIT.
+                [5] Welch, L. (2003). Lower bounds on cross correlation. IEEE.</p>
+        </footer>
+    </div>
+
+</body>
+
+</html>
